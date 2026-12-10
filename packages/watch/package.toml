@@ -1,5 +1,5 @@
 [package]
 name = "watch"
-version = "0.2.0"
+version = "0.2.1"
 summary = "Overleaf commits, Hugging Face notifications and Weights & Biases runs as spaces, read with the logins their own tools keep"
-harness = ">=0.90.0,<2"
+harness = ">=0.90.1,<2"

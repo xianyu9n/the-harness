@@ -1,5 +1,5 @@
 [package]
 name = "feishu"
-version = "0.1.0"
+version = "0.2.0"
 summary = "A Feishu / Lark bot channel with WebSocket events, owner binding, pairing and group policies"
-harness = ">=0.90.0,<2"
+harness = ">=0.90.1,<2"

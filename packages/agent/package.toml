@@ -1,8 +1,8 @@
 [package]
 name = "agent"
-version = "0.4.0"
+version = "0.4.1"
 summary = "Ghost Bot: persistent identity, multi-turn dialogue and private memory over the Harness task engine"
-harness = ">=0.90.0,<2"
+harness = ">=0.90.1,<2"
 
 [provides]
 commands = { ghost = "harness_agent.cli:main", agent = "harness_agent.cli:agent_main", usage = "harness_agent.cli:usage", cdl = "harness_agent.cli:cdl_main", calendar = "harness_agent.frontends:calendar_main", channels = "harness_agent.frontends:channels_main", commons = "harness_agent.frontends:commons_main", showcase = "harness_agent.frontends:showcase_main", feeds = "harness_agent.frontends:feeds_main", skills = "harness_agent.frontends:skills_main" }

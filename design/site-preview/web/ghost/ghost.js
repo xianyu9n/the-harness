@@ -18,7 +18,7 @@ const releaseCacheKey = 'ghost-latest-release-v1';
 const releaseCacheTtl = 5 * 60 * 1000;
 // Fallback Preview release version (live pages upgrade automatically from GitHub's latest release API
 // once the visitor's platform installer asset is published, so patch/minor releases need no site redeploy).
-const version = '0.90.0';
+const version = '0.90.1';
 const releases = `${repo}/releases/tag/v${version}`;
 const asset = file => `${repo}/releases/download/v${version}/${file}`;
 const platforms = [

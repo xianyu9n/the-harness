@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1
+
+- Connected channel spaces (`github`, `qq`, `watch`, and other Agent Space Protocol channels) now route addressed notifications, `@`-mentions, and explicit Behavior Tree event rules out of the box without switching `spaces.<account>.proactive` away from its default `"off"`, while keeping unaddressed channel traffic off `unhandled_world` and honoring explicit `"off"` mutes.
+- ### English - Fix conversation auto-title generation across reasoning models and ACP backends: disable thinking where supported, raise the one-shot output budget with an automatic reasoning retry when empty or rejected, skip unconfigured HTTP fallback entries lacking credentials, and enable clean inline `<chat_title>` extraction for native ACP new chats. ### 中文 - 修复推理模型与 ACP 后端的对话自动标题生成：在支持的提供商上关闭思考并提高单次取名输出预算（返回空正文或拒绝关闭思考时自动重试一次），跳过未配置密钥的 HTTP 回退模型，并为原生 ACP 新对话补齐无闪烁的内联标题提取。
+- Failed autonomous wakes no longer bypass the cooldown and retry guard when an error has an empty message.
+- The terminal transcript viewer (`Ctrl+O` / `/transcript`) now loads full model call details and reasoning instead of stripped placeholders, and multi-step turns retain non-streamed model reasoning after tool calls.
+
 ## 0.4.0
 
 - When the host restarts while waiting for an approval, the chat shows the request as cancelled and removes its answer buttons. The host also drops the obsolete approval reminder from the events it replays.

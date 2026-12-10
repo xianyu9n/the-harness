@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0
+
+- Streamline the Ghost Bot setup and creation wizard's first step by keeping daily budget and personal space folder primary, folding secondary limits under Advanced limits, scoping first-run options to onboarding, and using a themed menu for clone source selection.
+- Use theme-adaptive semantic tokens for file-extension step badges in dark and light modes, and remove unused legacy settings page modules and raw `<select>` styles.
+- Converge overlapping Settings pages into policy controls plus status jump links to the Customizations workbench, and add skill provenance, completion rates, and colored diffs to Customizations.
+- Raise light-theme text, semantic outcome, accent, and border contrast ratios to WCAG 2.1 AA and use theme tokens for context-usage breakdown bars in the desktop app.
+- Compact narrow-window Settings navigation into a two-row header with horizontal scrolling tabs, add Commons and Customizations sub-tabs to the command palette, and align the Commons header label.
+- Keep the command palette below the desktop title bar, register floating popovers for Top Layer mounting and native browser occlusion, and align the Spaces top bar height and semantic CSS tokens with the rest of the app.
+- Replace remaining native `<select>` dropdowns across Calendar, Customizations, Usage, Connectors, and rule dialogs with themed popover menus.
+- Prevent accidental WebView Back navigation (such as macOS trackpad back-swipe gestures or browser Back shortcuts) from returning the desktop app to the local start splash screen (`index.html`) after the host page has loaded, fix start-page URL detection for the non-special `tauri://` scheme in `show_start`, and make the start page automatically reopen the running host page if ever revisited while the host is already ready.
+- ### English - Remember the last selected conversation for each Ghost Bot when switching between bots or reloading the desktop app, automatically falling back to `Main` if the previously selected conversation was deleted or archived. ### 中文 - 切换不同 Ghost Bot 或重新加载桌面应用时，按身份记住上次选中的对话；如果原对话已删除或归档，自动回退到主对话。
+
 ## 0.4.0
 
 - Block Windows drive-relative chat ID escapes in `_artifacts_dir_from_row()`, `..` parent traversal in `/api/app/skill`, raw UNC paths in `/api/app/open_path`, and symlink crashes/leaks in `place`, `place_search`, and `place_changes`.

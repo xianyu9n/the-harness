@@ -4,6 +4,10 @@ title: Changelog
 
 Changes in each public release are recorded below.
 
+## 0.90.1
+
+- The terminal transcript viewer (`Ctrl+O` / `/transcript`) now loads full model call details and reasoning instead of stripped placeholders, and multi-step turns retain non-streamed model reasoning after tool calls.
+
 ## 0.90.0
 
 - Scoped shell interpreter detection in approval prose stripping to outer command text outside heredocs and benign prose flags, unified PowerShell/POSIX heredoc stripping into a single left-to-right pass, added PowerShell `iex`/`invoke-expression` detection, and hardened shell credential token scanning for inline interpreter code.
