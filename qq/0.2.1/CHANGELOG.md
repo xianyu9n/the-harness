@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.2.1
+
+- Drop a malformed QQ message payload instead of raising out of the OneBot receive loop: a non-list `message`, a non-dict segment, or a segment whose `data` is missing or null is now ignored rather than crashing the channel.
+
+## 0.2.0
+
+- The Harness reaches every environment through the Agent Space Protocol: every action ends with exactly one typed outcome (done, refused, failed, cancelled or unknown), an action sent again never acts twice, and what an environment pushes goes into the trace and to the reflexes before it wakes the model. Existing workers work unchanged behind a translation layer; workspace, computer and browser declare their spaces. `--space ADDRESS` enters any space that speaks the protocol, and the agent acts there through its vocabulary. The new `qq` package makes a QQ account a space (OneBot 11), with group allowlists, owner binding and pairing codes. The core now depends on the protocol's Python SDK, which needs only the standard library.
+- A chat channel is whatever an installed package declares: its kind, the fields it asks for, how it logs in, its groups, how its owner is bound, and the verbs and events the agent uses (a `[channel]` table in the package's `spaces/<kind>.toml`; see "Write a chat channel"). The agent, the app and the terminal chat name no channel themselves. With no channel package installed the list of kinds is empty and says where channels come from. `harness channels kinds` lists the kinds; `harness channels add KIND` takes the kind's own fields as `--FIELD VALUE` (the earlier `--groups mention|all` and the channel-specific flags are gone: a group's mode is given when it is entered, `--mode`); `harness channels set`, `groups` and `owner-code` are new. In the API, `POST /api/agent/channels` `add` takes `values`, and accounts carry `values` and `state` (`starting`, `waiting_login`, `logged_in`). A stranger's pairing request now also appears in the main conversation.
+- Update remaining user-facing error hints, tray menu labels, TUI messages, and CLI help/fix strings across the desktop app, TUI, core, and packages to reference `the-harness` consistently instead of `harness`.
+- Replace telegraphic tool activity headers (such as `6 读 · 6 运行` / `6 reads · 6 cmds`) with standard `Working` / `Worked for …` status copy and remove the duplicate running badge beside the spinner; standardize colloquial, anthropomorphic, and inconsistent UI and settings copy across the desktop app and packages.

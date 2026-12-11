@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-23T02:48:08Z",
+ "updated": "2026-12-11T16:03:01Z",
  "packages": {
   "acp": {
    "summary": "The Harness as an Agent Client Protocol agent for editors such as Zed",
@@ -67,9 +67,30 @@
      "yanked": false,
      "readme": "acp/0.2.0/README.md",
      "changelog": "acp/0.2.0/CHANGELOG.md"
+    },
+    "0.2.1": {
+     "file": "acp/0.2.1/acp-0.2.1.tar.gz",
+     "sha256": "a53542520cac457dd0b1ee7918305ea1a6644ea4a170b79b297ebc381752f606",
+     "size": 11212,
+     "harness": ">=0.88.0,<2",
+     "depends": {},
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "commands": [
+       "acp"
+      ]
+     },
+     "published": "2026-12-11T16:02:46Z",
+     "yanked": false,
+     "readme": "acp/0.2.1/README.md",
+     "changelog": "acp/0.2.1/CHANGELOG.md"
     }
    },
-   "latest": "0.2.0"
+   "latest": "0.2.1"
   },
   "agent": {
    "summary": "Persistent identity, multi-turn dialogue and private memory over the Harness task engine",
@@ -278,9 +299,41 @@
      "yanked": false,
      "readme": "browser/0.5.3/README.md",
      "changelog": "browser/0.5.3/CHANGELOG.md"
+    },
+    "0.6.1": {
+     "file": "browser/0.6.1/browser-0.6.1.tar.gz",
+     "sha256": "3452e17bffa57afb0de82bb57dc315555615b07be58d7ff0501d8c7cb12081fa",
+     "size": 25980,
+     "harness": ">=0.89.0,<2",
+     "depends": {
+      "computer": "^0.10"
+     },
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "skills": [
+       "browser"
+      ],
+      "benches": [
+       "browser"
+      ],
+      "spaces": [
+       "browser"
+      ],
+      "prompts": [
+       "browser"
+      ]
+     },
+     "published": "2026-12-11T16:03:00Z",
+     "yanked": false,
+     "readme": "browser/0.6.1/README.md",
+     "changelog": "browser/0.6.1/CHANGELOG.md"
     }
    },
-   "latest": "0.5.3"
+   "latest": "0.6.1"
   },
   "computer": {
    "summary": "Control a computer: its desktop, its applications in the background, displays of its own",
@@ -649,9 +702,67 @@
      "yanked": false,
      "readme": "computer/0.9.0/README.md",
      "changelog": "computer/0.9.0/CHANGELOG.md"
+    },
+    "0.10.1": {
+     "file": "computer/0.10.1/computer-0.10.1.tar.gz",
+     "sha256": "f9e39ea26087f5ebdd9bb5c44e560050bd1efe619f7f03d4256a9ce80c78d84d",
+     "size": 205810,
+     "harness": ">=0.89.0,<2",
+     "depends": {},
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "kinds": [
+       "desktop"
+      ],
+      "embodiments": [
+       "computer",
+       "ubuntu"
+      ],
+      "skills": [
+       "desktop",
+       "physical",
+       "screens",
+       "windowtools"
+      ],
+      "benches": [
+       "computer"
+      ],
+      "spaces": [
+       "computer"
+      ],
+      "prompts": [
+       "computer",
+       "desktop"
+      ],
+      "experiments": [
+       "computer"
+      ],
+      "settings": [
+       "computer",
+       "physical",
+       "privacy"
+      ],
+      "host": [
+       "harness_computer.host"
+      ],
+      "workspaces": [
+       "apps",
+       "browser",
+       "desktop",
+       "display"
+      ]
+     },
+     "published": "2026-12-11T16:02:47Z",
+     "yanked": false,
+     "readme": "computer/0.10.1/README.md",
+     "changelog": "computer/0.10.1/CHANGELOG.md"
     }
    },
-   "latest": "0.9.0"
+   "latest": "0.10.1"
   },
   "eval": {
    "summary": "Evaluate the agent: experiments over tasks and seeds, their suites, locks, run pages and self-improvement",
@@ -754,9 +865,42 @@
      "yanked": false,
      "readme": "eval/0.3.1/README.md",
      "changelog": "eval/0.3.1/CHANGELOG.md"
+    },
+    "0.3.3": {
+     "file": "eval/0.3.3/eval-0.3.3.tar.gz",
+     "sha256": "73910580b0ca96a36aaacc015712a105b06f66fe0ce4cf47a9a8c3fe8bf98197",
+     "size": 70349,
+     "harness": ">=0.89.0,<2",
+     "depends": {
+      "local-models": "^0.3"
+     },
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "commands": [
+       "config",
+       "inspect",
+       "lock",
+       "program",
+       "runs",
+       "self-improve",
+       "serve",
+       "view"
+      ],
+      "host": [
+       "harness_eval.host"
+      ]
+     },
+     "published": "2026-12-11T16:03:01Z",
+     "yanked": false,
+     "readme": "eval/0.3.3/README.md",
+     "changelog": "eval/0.3.3/CHANGELOG.md"
     }
    },
-   "latest": "0.3.1"
+   "latest": "0.3.3"
   },
   "external-agents": {
    "summary": "ACP, terminal and cloud coding sessions, and bounded Claude Code and Codex delegates",
@@ -894,9 +1038,91 @@
      "yanked": false,
      "readme": "external-agents/0.3.2/README.md",
      "changelog": "external-agents/0.3.2/CHANGELOG.md"
+    },
+    "0.5.2": {
+     "file": "external-agents/0.5.2/external-agents-0.5.2.tar.gz",
+     "sha256": "b4ddd6bf4c6bd06ac3fcd62b0d16f75fe437ecbd0f80d3574c1571fb7db1688f",
+     "size": 121038,
+     "harness": ">=0.91.0,<2",
+     "depends": {},
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "commands": [
+       "agents"
+      ],
+      "agents": [
+       "claude-code",
+       "codex"
+      ],
+      "host": [
+       "harness_external_agents.host"
+      ]
+     },
+     "published": "2026-12-11T16:02:48Z",
+     "yanked": false,
+     "readme": "external-agents/0.5.2/README.md",
+     "changelog": "external-agents/0.5.2/CHANGELOG.md"
     }
    },
-   "latest": "0.3.2"
+   "latest": "0.5.2"
+  },
+  "feishu": {
+   "summary": "A Feishu / Lark bot channel with WebSocket events, owner binding, pairing and group policies",
+   "versions": {
+    "0.2.0": {
+     "file": "feishu/0.2.0/feishu-0.2.0.tar.gz",
+     "sha256": "bd9534008810769b85bd03a168f9c7a33dd5a5f52da46a20ec105f8998edc89a",
+     "size": 24215,
+     "harness": ">=0.91.0,<2",
+     "depends": {},
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "spaces": [
+       "feishu"
+      ]
+     },
+     "published": "2026-12-11T16:02:51Z",
+     "yanked": false,
+     "readme": "feishu/0.2.0/README.md",
+     "changelog": "feishu/0.2.0/CHANGELOG.md"
+    }
+   },
+   "latest": "0.2.0"
+  },
+  "github": {
+   "summary": "GitHub notifications as a space: review requests, mentions and CI as events, read and answered through the gh command line",
+   "versions": {
+    "0.3.0": {
+     "file": "github/0.3.0/github-0.3.0.tar.gz",
+     "sha256": "4669f32c80a3762d293a2af5a00cf3ce0d16f9b1cda19d5e277077005efb96c9",
+     "size": 18816,
+     "harness": ">=0.91.0,<2",
+     "depends": {},
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "spaces": [
+       "github"
+      ]
+     },
+     "published": "2026-12-11T16:02:54Z",
+     "yanked": false,
+     "readme": "github/0.3.0/README.md",
+     "changelog": "github/0.3.0/CHANGELOG.md"
+    }
+   },
+   "latest": "0.3.0"
   },
   "local-models": {
    "summary": "Models on your own GPUs: where services run (deploys), their weights and servers, Qwen3-VL",
@@ -1018,9 +1244,41 @@
      "yanked": false,
      "readme": "local-models/0.3.7/README.md",
      "changelog": "local-models/0.3.7/CHANGELOG.md"
+    },
+    "0.3.10": {
+     "file": "local-models/0.3.10/local-models-0.3.10.tar.gz",
+     "sha256": "4c720e233a603bdf0419d51b4a41de43db3a72f2e731e7610048fcf9e0e7cddd",
+     "size": 38114,
+     "harness": ">=0.90.0,<2",
+     "depends": {},
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "services": [
+       "qwen3-vl-32b",
+       "qwen3-vl-8b"
+      ],
+      "commands": [
+       "down",
+       "fetch",
+       "services",
+       "status",
+       "up"
+      ],
+      "host": [
+       "harness_local_models.host"
+      ]
+     },
+     "published": "2026-12-11T16:02:55Z",
+     "yanked": false,
+     "readme": "local-models/0.3.10/README.md",
+     "changelog": "local-models/0.3.10/CHANGELOG.md"
     }
    },
-   "latest": "0.3.7"
+   "latest": "0.3.10"
   },
   "mcp-example": {
    "summary": "An example MCP server: unit conversion",
@@ -1114,9 +1372,30 @@
      "yanked": false,
      "readme": "mcp-server/0.2.2/README.md",
      "changelog": "mcp-server/0.2.2/CHANGELOG.md"
+    },
+    "0.2.3": {
+     "file": "mcp-server/0.2.3/mcp-server-0.2.3.tar.gz",
+     "sha256": "cbf3fca375d786a821e9d33d73457b53c2530515b76727fd3f8d2c7b6d0f4fed",
+     "size": 12927,
+     "harness": ">=0.88.0,<2",
+     "depends": {},
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "commands": [
+       "mcp"
+      ]
+     },
+     "published": "2026-12-11T16:02:55Z",
+     "yanked": false,
+     "readme": "mcp-server/0.2.3/README.md",
+     "changelog": "mcp-server/0.2.3/CHANGELOG.md"
     }
    },
-   "latest": "0.2.2"
+   "latest": "0.2.3"
   },
   "perception": {
    "summary": "See: segmentation, pointing, scenes, generic vision and vision-language models",
@@ -1232,6 +1511,62 @@
     }
    },
    "latest": "0.5.4"
+  },
+  "qq": {
+   "summary": "A QQ account as a space: its groups and private chats over OneBot 11, through the Agent Space Protocol",
+   "versions": {
+    "0.2.1": {
+     "file": "qq/0.2.1/qq-0.2.1.tar.gz",
+     "sha256": "7d5c4140afe6ec81f1bb2839d73ff3666821e48feb26fc5612a0ecc8f25e38ec",
+     "size": 15979,
+     "harness": ">=0.90.0,<2",
+     "depends": {},
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "spaces": [
+       "qq"
+      ]
+     },
+     "published": "2026-12-11T16:02:58Z",
+     "yanked": false,
+     "readme": "qq/0.2.1/README.md",
+     "changelog": "qq/0.2.1/CHANGELOG.md"
+    }
+   },
+   "latest": "0.2.1"
+  },
+  "watch": {
+   "summary": "Overleaf commits, Hugging Face notifications and Weights & Biases runs as spaces, read with the logins their own tools keep",
+   "versions": {
+    "0.2.1": {
+     "file": "watch/0.2.1/watch-0.2.1.tar.gz",
+     "sha256": "ecd937b179e5d5240737b554e0919a32a4b1324234dd03f8f5b593286610436e",
+     "size": 17334,
+     "harness": ">=0.91.0,<2",
+     "depends": {},
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "spaces": [
+       "huggingface",
+       "overleaf",
+       "wandb"
+      ]
+     },
+     "published": "2026-12-11T16:02:59Z",
+     "yanked": false,
+     "readme": "watch/0.2.1/README.md",
+     "changelog": "watch/0.2.1/CHANGELOG.md"
+    }
+   },
+   "latest": "0.2.1"
   },
   "workspace": {
    "summary": "Operate project files and processes in a bound working directory",
@@ -1442,9 +1777,54 @@
      "yanked": false,
      "readme": "workspace/0.3.2/README.md",
      "changelog": "workspace/0.3.2/CHANGELOG.md"
+    },
+    "0.4.2": {
+     "file": "workspace/0.4.2/workspace-0.4.2.tar.gz",
+     "sha256": "446bdbf5673266d5fafc673f98bc237f356d52f3252e06b08a8d0d43a624540c",
+     "size": 27703,
+     "harness": ">=0.90.0,<2",
+     "depends": {},
+     "platforms": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "provides": {
+      "kinds": [
+       "workspace"
+      ],
+      "embodiments": [
+       "workspace"
+      ],
+      "skills": [
+       "workspace"
+      ],
+      "benches": [
+       "workspace"
+      ],
+      "spaces": [
+       "workspace"
+      ],
+      "prompts": [
+       "workspace"
+      ],
+      "settings": [
+       "workspace"
+      ],
+      "host": [
+       "harness_workspace.host"
+      ],
+      "workspaces": [
+       "project"
+      ]
+     },
+     "published": "2026-12-11T16:03:00Z",
+     "yanked": false,
+     "readme": "workspace/0.4.2/README.md",
+     "changelog": "workspace/0.4.2/CHANGELOG.md"
     }
    },
-   "latest": "0.3.2"
+   "latest": "0.4.2"
   }
  },
  "core": {
