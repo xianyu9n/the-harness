@@ -197,6 +197,7 @@ AGENT_CONTRACT_TESTS: tuple[str, ...] = (
     "test_v2_objective_broadcast",
     "test_v2_kernel_dag_gate",
     "test_v2_wave1_integration",
+    "test_interrupt_and_rewind_races",
 )
 
 WINDOWS_CORE_TESTS: tuple[str, ...] = (
@@ -241,6 +242,7 @@ WINDOWS_CORE_TESTS: tuple[str, ...] = (
     "test_avatar_package",
     "test_space_processtree_lifecycle",
     "test_maintainer_digest",
+    "test_interrupt_and_rewind_races",
 )
 
 AGENT_PYTHONPATH_PARTS: tuple[str, ...] = (
