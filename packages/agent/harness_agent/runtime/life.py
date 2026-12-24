@@ -3974,6 +3974,7 @@ class Life(
                     err_model = self._error_model_info(
                         chat, session, target_info=target_model_info, model_bound=model_bound
                     )
+                    self._ensure_owner_user_recorded(chat, job)
                     self.chats.record(chat, "error", job=job.id, job_kind=job.kind, error=problem.reason, kind=type(error).__name__,
                                       **({"fix": problem.fix} if problem.fix else {}), code=problem.code,
                                       **({"log": problem.log} if problem.log else {}),
@@ -4109,11 +4110,69 @@ class Life(
             return "reaction_stopped"
         return None
 
+    def _ensure_owner_user_recorded(self, chat, job) -> None:
+        """Persist an owner job's `user` record if the turn stopped or failed before Session.turn() emitted it."""
+        if getattr(job, "kind", None) != "owner":
+            return
+        jdata = getattr(job, "data", None) or {}
+        text = jdata.get("text")
+        text_str = text if isinstance(text, str) else ""
+        raw_files = jdata.get("files")
+        files = raw_files if isinstance(raw_files, (list, tuple)) else ()
+        serialized_files = [
+            {
+                "id": row.get("id"),
+                "name": row.get("name"),
+                "mime": row.get("mime") or row.get("type") or "",
+                "type": row.get("type") or row.get("mime") or "",
+                "size": row.get("size"),
+                "url": row.get("url") or "",
+            }
+            for row in files
+            if isinstance(row, dict)
+        ]
+        if not text_str.strip() and not serialized_files:
+            return
+        job_id = str(getattr(job, "id", "") or "").strip() or None
+        cid = str(jdata.get("client_id") or "").strip() or None
+        try:
+            recent_rows = self.chats.read(chat)
+        except Exception:
+            # Never blind-append if transcript state cannot be verified, and never mask terminal records.
+            return
+        for row in reversed(recent_rows):
+            if row.get("event") != "user":
+                continue
+            if job_id:
+                if row.get("job") == job_id:
+                    return
+            elif cid and row.get("client_id") == cid:
+                return
+        try:
+            state = read(self.chats.folder(chat) / "state.json", {})
+            msg_index = len(state.get("messages") or ()) if isinstance(state, dict) else 0
+            self.chats.record(
+                chat,
+                "user",
+                text=text_str,
+                from_owner=True,
+                msg_index=msg_index,
+                **({"job": job_id} if job_id else {}),
+                **({"client_id": cid} if cid else {}),
+                **({"command": jdata.get("command")} if jdata.get("command") else {}),
+                **({"channel": jdata.get("channel")} if jdata.get("channel") else {}),
+                **({"files": serialized_files} if serialized_files else {}),
+            )
+        except Exception:
+            # Best-effort recovery must never block recording the terminal `interrupted` or `error` event.
+            return
+
     def _record_interrupted(self, chat, job, reason, *, written: str = "") -> dict:
         """Record an interrupted turn consistently whether stopped before bind or mid-turn."""
         reason_str = str(reason or "stopped")
         if job.kind == "compact":
             return {"interrupted": reason_str, "compacted": False, "chat": chat}
+        self._ensure_owner_user_recorded(chat, job)
         state = read(self.chats.folder(chat) / "state.json", {})
         it = state.get("interrupted_task") if isinstance(state, dict) else None
         extra = (

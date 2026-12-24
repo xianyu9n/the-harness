@@ -327,6 +327,49 @@ class _LifeChatsMixin:
                 old_session.close()
         return self.chats.update(chat, place=next_place, isolation="worktree" if copied else None, copy=copied)
 
+    def _wait_chat_idle(self, chat, *, timeout: float = 5.0) -> bool:
+        """Wait until any active or settling turn on `chat` has exited."""
+        workers = getattr(self, "workers", None) or {}
+        if workers.get(chat) is threading.current_thread():
+            return False
+        budget = max(0.0, float(timeout))
+        deadline = time.monotonic() + budget
+        escalate_at = time.monotonic() + budget * 0.5
+        escalated = False
+        while True:
+            with self._ready:
+                if chat not in self.current and chat not in self.busy and chat not in self._settling:
+                    return True
+                now = time.monotonic()
+                remaining = deadline - now
+                if remaining <= 0:
+                    return False
+                if not escalated and now >= escalate_at:
+                    should_escalate = True
+                else:
+                    should_escalate = False
+                    wait_for = min(0.05, remaining)
+                    if not escalated:
+                        wait_for = min(wait_for, max(0.01, escalate_at - now))
+                    self._ready.wait(wait_for)
+            if should_escalate:
+                escalated = True
+                self.stop(chat, hold=True, force=True)
+
+    @staticmethod
+    def _remove_run_dir(run_dir: Path, *, attempts: int = 8, delay: float = 0.05) -> None:
+        import shutil
+
+        total = max(1, int(attempts))
+        for attempt in range(total):
+            if not run_dir.exists():
+                return
+            shutil.rmtree(run_dir, ignore_errors=True)
+            if not run_dir.exists():
+                return
+            if attempt + 1 < total:
+                time.sleep(delay)
+
     def chat_change(self, chat, action, *, title=None, model=None, effort=None, model_options=None,
                     place=None, isolation=None, base_branch=None, worktree_path=None,
                     mode=None, seq=None, restore_files=False, emit_event: bool = True):
@@ -356,6 +399,11 @@ class _LifeChatsMixin:
                 raise Problem(f"no record #{int(seq)} in this chat", "pick an earlier message to rewind to",
                               code="no_record")
             self.stop(chat, hold=True)
+            # Wait for any active turn or settling on this chat to finish tearing down so it
+            # neither re-creates `run/` nor holds open Windows file handles during rmtree.
+            if not self._wait_chat_idle(chat, timeout=5.0):
+                raise Problem("the chat is still stopping", "wait a moment and try rewinding again",
+                              code="rewind_incomplete")
             # The session first: closing it may save its state, which the rewind then trims
             # (the other way round, its old messages and summary came back).
             old_session = self.sessions.pop(chat, None)
@@ -365,8 +413,7 @@ class _LifeChatsMixin:
             # rewind can be tried again (the model would otherwise bring the old run back).
             run_dir = self.chats.folder(chat) / "run"
             if run_dir.exists():
-                import shutil
-                shutil.rmtree(run_dir, ignore_errors=True)
+                self._remove_run_dir(run_dir)
                 if run_dir.exists():
                     raise Problem("the chat's saved run could not be removed", f"remove {run_dir} and try again",
                                   code="rewind_incomplete")
